@@ -2,7 +2,7 @@ import type { ProgrammeAllocation } from '../lib/requirementAllocation';
 import { useEffect, useRef, useState } from 'react';
 import type { Major, MajorCategory, Module, PlacedModule, StudentSemester, WaivedModule } from '@shared/types';
 import type { ConstraintStatus, FocusAreaStatus, RequirementStatus, Stats } from '../lib/studyPlan';
-import { computeBreadthDepth, computeFocusAreas, computeProgrammeElectives, computeUeTarget, matchesFulfiller } from '../lib/studyPlan';
+import { computeBreadthDepth, computeDegreeRules, computeFocusAreas, computeProgrammeElectives, computeUeTarget, matchesFulfiller } from '../lib/studyPlan';
 import { FocusAreaExplorer } from './FocusAreaExplorer';
 import { ProgrammeElectivesExplorer } from './ProgrammeElectivesExplorer';
 import { MUTED } from '../lib/colors';
@@ -81,6 +81,13 @@ export const StatsSummary = ({
             />
           );
         })}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-[11px] font-semibold text-ink">Degree rules</span>
+        {computeDegreeRules(major, semesters, apcUnits).map((rule) => (
+          <ConstraintChip key={rule.id} constraint={rule} />
+        ))}
       </div>
 
       {openCategory && (

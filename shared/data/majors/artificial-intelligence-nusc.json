@@ -286,6 +286,13 @@
       "CS2103T"
     ]
   ],
+  "dissertation": {
+    "code": "CP4101",
+    "minUnitsBefore": 112
+  },
+  "nocCredits": {
+    "ETP3206L": 12
+  },
   "moduleCatalog": {
     "CS1101S": {
       "code": "CS1101S",
@@ -515,7 +522,7 @@
     "ETP3206L": {
       "code": "ETP3206L",
       "name": "Innovation & Enterprise Internship Programme",
-      "mcs": 12
+      "mcs": 16
     },
     "CP4101": {
       "code": "CP4101",
@@ -844,7 +851,7 @@
       "code": "MA1301",
       "name": "Introductory Mathematics",
       "mcs": 4,
-      "categoryId": "cs-foundation"
+      "categoryId": "unrestricted-electives"
     }
   ]
 }

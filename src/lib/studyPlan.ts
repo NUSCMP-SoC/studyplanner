@@ -259,9 +259,13 @@ export const autoCategoryId = (major: Major, code: string): string => {
     return 'noc';
   }
 
+  // 1c. The bridging course is taken as part of Unrestricted Electives.
+  if (/^MA1301X?$/.test(c) && categoryExists('unrestricted-electives')) return 'unrestricted-electives';
+
   // 2. Courses named by a requirement rule.
   const req = major.requirements.find(
-    (r) => r.categoryId && r.fulfilledBy.some((f) => matchesFulfiller(c, f)),
+    (r) => r.categoryId && (r.fulfilledBy.some((f) => matchesFulfiller(c, f)) ||
+      (major.nocCredits?.[c] !== undefined && r.altGroups?.some((group) => group.includes(c)))),
   );
   if (req?.categoryId && categoryExists(req.categoryId)) return req.categoryId;
 
@@ -271,7 +275,7 @@ export const autoCategoryId = (major: Major, code: string): string => {
     const inFocusArea = major.focusAreas?.some(
       (a) => a.primaries.includes(c) || a.electives?.includes(c),
     );
-    const isIndustryExperience = bd.industryExperience.courses.includes(c);
+    const isIndustryExperience = bd.industryExperience.courses.includes(c) || bd.approvedCourses?.includes(c);
     const isDepth = bd.allowedPrefixes.some((p) => c.startsWith(p)) && courseLevel(c) >= 3000;
     if (inFocusArea || isIndustryExperience || isDepth) return bd.categoryId;
   }
@@ -571,6 +575,24 @@ export const courseLevel = (code: string): number => {
   return digits ? Math.floor(parseInt(digits, 10) / 1000) * 1000 : 0;
 };
 
+const UE_CATEGORY = 'unrestricted-electives';
+const isProgrammeCategory = (id: string): boolean =>
+  !['soc-common', 'nus-college', UE_CATEGORY].includes(id) && !/^(second-major|minor)-/.test(id);
+
+/** Units a course adds to its own category; NOC courses can be capped there. */
+const programmeUnits = (major: Major, module: PlacedModule): number =>
+  isProgrammeCategory(module.categoryId)
+    ? Math.min(module.mcs, major.nocCredits?.[module.code] ?? module.mcs)
+    : module.mcs;
+
+/** Where a placed course's units go: its own category, with anything over the
+ * NOC cap counted as Unrestricted Electives. */
+export const creditSplit = (major: Major, module: PlacedModule): { categoryId: string; mcs: number }[] => {
+  const counted = programmeUnits(major, module);
+  const own = { categoryId: module.categoryId, mcs: counted };
+  return counted === module.mcs ? [own] : [own, { categoryId: UE_CATEGORY, mcs: module.mcs - counted }];
+};
+
 export interface FocusAreaStatus {
   id: string;
   label: string;
@@ -664,7 +686,7 @@ export const computeBreadthDepth = (
   const all = [...byCode.values()];
 
   const ieCodes = new Set(cfg.industryExperience.courses);
-  const sum = (list: PlacedModule[]) => list.reduce((n, m) => n + m.mcs, 0);
+  const sum = (list: PlacedModule[]) => list.reduce((n, m) => n + programmeUnits(major, m), 0);
   const ie = all.filter((m) => ieCodes.has(m.code));
   const nonIe = all.filter((m) => !ieCodes.has(m.code));
 
@@ -673,7 +695,7 @@ export const computeBreadthDepth = (
   const ieUnits = sum(ie);
   const cpUnits = sum(nonIe.filter((m) => m.code.startsWith(cfg.cpPrefix)));
   const codingViolations = nonIe
-    .filter((m) => !cfg.allowedPrefixes.some((p) => m.code.startsWith(p)))
+    .filter((m) => !cfg.allowedPrefixes.some((p) => m.code.startsWith(p)) && !cfg.approvedCourses?.includes(m.code))
     .map((m) => m.code);
 
   const dissCode = cfg.industryExperience.dissertationAlternative;
@@ -748,6 +770,82 @@ export const computeBreadthDepth = (
   );
 
   return { totalUnits, targetUnits: cfg.totalUnits, constraints, codingViolations };
+};
+
+/** Degree-wide rules that sit outside any one category. The dissertation is
+ * only needed for Highest Distinction, so leaving it out is not a warning. */
+export const computeDegreeRules = (
+  major: Major,
+  semesters: StudentSemester[],
+  apcUnits = 0,
+): ConstraintStatus[] => {
+  const rules: ConstraintStatus[] = [];
+  const placed = semesters.flatMap((s) => s.modules);
+  const inProgramme = placed.filter((m) => isProgrammeCategory(m.categoryId));
+
+  const programmeTarget = major.categories
+    .filter((c) => isProgrammeCategory(c.id))
+    .reduce((n, c) => n + (c.mcTarget ?? 0), 0);
+  const cap = programmeTarget / 5;
+  const senior = inProgramme.filter((m) => courseLevel(m.code) >= 5000).reduce((n, m) => n + m.mcs, 0);
+  rules.push({
+    id: 'level-cap',
+    label: 'At least 80% of programme units must be at level 1000 to 4000',
+    short: 'Level 5000+',
+    detail: `${senior}/${Math.floor(cap)}u max`,
+    fulfilled: senior <= cap,
+    warn: senior > cap,
+  });
+
+  const dissertation = major.dissertation;
+  if (dissertation) {
+    const { code, minUnitsBefore, minSemestersBefore } = dissertation;
+    const start = semesters
+      .filter((s) => s.modules.some((m) => m.code === code))
+      .sort((a, b) => a.year - b.year || a.sem - b.sem)[0];
+    rules.push({
+      id: 'highest-distinction',
+      label: `Honours (Highest Distinction) requires passing ${code}`,
+      short: 'Highest Distinction',
+      detail: start ? `${code} planned` : `needs ${code}`,
+      fulfilled: Boolean(start),
+    });
+
+    const industryCourses = new Set(
+      major.breadthDepth?.industryExperience.courses ??
+        major.requirements.filter((r) => r.fulfilledBy.includes(code)).flatMap((r) => r.fulfilledBy.filter((c) => c !== code)),
+    );
+    if (start && !placed.some((m) => industryCourses.has(m.code))) {
+      const isBefore = (s: StudentSemester) => s.year < start.year || (s.year === start.year && s.sem < start.sem);
+      const unitsBefore = apcUnits + semesters.filter(isBefore).flatMap((s) => s.modules).reduce((n, m) => n + m.mcs, 0);
+      // Special terms are numbered 3 and 4, so only sems 1 and 2 are counted.
+      const semestersBefore = (start.year - 1) * 2 + Math.min(start.sem, 3) - 1;
+      const early = unitsBefore < (minUnitsBefore ?? 0) || semestersBefore < (minSemestersBefore ?? 0);
+      const timing = minUnitsBefore ? `${minUnitsBefore} units completed` : `${minSemestersBefore} semesters completed`;
+      rules.push({
+        id: 'dissertation-replaces-industry',
+        label: `Replacing Industry Experience with ${code} needs a GPA of 4.00 or higher, with ${timing} first`,
+        short: `${code} for Industry Experience`,
+        detail: early
+          ? minUnitsBefore ? `${unitsBefore}/${minUnitsBefore}u before it` : `starts before semester ${(minSemestersBefore ?? 0) + 1}`
+          : 'needs GPA 4.00+',
+        fulfilled: !early,
+        warn: early,
+      });
+    }
+  }
+
+  for (const module of inProgramme) {
+    const [own, rest] = creditSplit(major, module);
+    if (rest) rules.push({
+      id: `noc-${module.code}`,
+      label: `${own.mcs} units of ${module.code} count toward the programme and ${rest.mcs} as Unrestricted Electives`,
+      short: module.code,
+      detail: `${own.mcs}u programme + ${rest.mcs}u electives`,
+      fulfilled: true,
+    });
+  }
+  return rules;
 };
 
 export interface SpecialisationStatus {
@@ -870,7 +968,7 @@ export const computeStats = (
   for (const sem of semesters) {
     for (const mod of sem.modules) {
       totalMc += mod.mcs;
-      byCategory[mod.categoryId] = (byCategory[mod.categoryId] ?? 0) + mod.mcs;
+      for (const { categoryId, mcs } of creditSplit(major, mod)) byCategory[categoryId] = (byCategory[categoryId] ?? 0) + mcs;
     }
   }
   return { totalMc, byCategory };

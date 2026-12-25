@@ -24,6 +24,8 @@ export const listsMajor = (nuscMajorIds: string[] | undefined, majorId: string):
   nuscMajorIds?.includes(majorIdInTrack(majorId, 'nusc')) ?? false;
 
 interface StandardProgramme {
+  /** Course that fills the Digital Literacy pillar in place of the prescribed one. */
+  digitalAlternative?: string;
   critique: Pick<RequirementRule, 'name' | 'fulfilledBy'>;
   data: Pick<RequirementRule, 'name' | 'fulfilledBy'>;
   /** Course codes for each of the eight semesters, in order. */
@@ -90,6 +92,13 @@ export const toStandardMajor = (nusc: Major): Major | null => {
   const nonElective = categories.reduce((sum, category) => sum + (category.id === UE ? 0 : category.mcTarget), 0);
 
   const requirements = nusc.requirements.filter((row) => row.categoryId !== 'nus-college' && !movesToCommon(row));
+  const alternative = programme.digitalAlternative;
+  const digital = requirements.findIndex((row) => row.categoryId === COMMON && row.name.startsWith('Programming Methodology'));
+  if (alternative && digital >= 0) {
+    const row = requirements[digital];
+    const fulfilledBy = [...row.fulfilledBy, alternative];
+    requirements[digital] = { ...row, name: `Programming Methodology (${fulfilledBy.join(' / ')})`, fulfilledBy };
+  }
   const lastCommon = requirements.map((row) => row.categoryId).lastIndexOf(COMMON);
   requirements.splice(lastCommon + 1, 0, ...common);
 

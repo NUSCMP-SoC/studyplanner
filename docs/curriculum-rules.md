@@ -144,7 +144,7 @@ tagged to the `nus-college` category (mcTarget 52) in each major.
 **Breadth & Depth config** (`breadthDepth`, category `breadth-depth`):
 - Total units: 32; min level-4000 units: 12.
 - Industry Experience: 6–12 units from CP3880, IS4010, ETP3201L, CP3200, CP3202, CP3107, CP3110,
-  ETP3205; dissertation alternative CP4101 waives this requirement entirely.
+  ETP3205, ETP3206L; dissertation alternative CP4101 can replace it (see 2.7).
 - Allowed prefixes for non-IE courses: CS, IFS, CP.
 - Max CP-prefix units (excl. IE): 12.
 
@@ -318,8 +318,35 @@ Derived from 2.1–2.5 by `shared/track.ts`. The 52 MC NUS College block is repl
 
 - Common curriculum: six University pillars (24), IS1108 (4), and three ID/CD courses (12) with at
   least two ID and at most one CD.
+- UTC2851 can fill Digital Literacy for CS, BAIS and Information Security.
 - BT1101 fills Data Literacy for BA and BAIS, so BA Foundation is 48 MC here rather than 52.
 - NOC waives nothing here: the MCE waivers in Section 1 are for NUSC requirements only.
+
+### 2.7 Rules shared by both versions
+
+Read from the AY2026/27 per-cohort pages on 25 December 2026. Shown under "Degree rules"
+(`computeDegreeRules` in `studyPlan.ts`).
+
+- **Level cap:** at least 80% of programme units must be at level 1000 to 4000, so at most 20% of the
+  programme target can be level 5000 or above. Common curriculum, NUSC and elective units are excluded.
+- **Highest Distinction:** needs the dissertation (CP4101, or BT4101 for BA). Not planning it is not a
+  warning.
+- **Dissertation instead of Industry Experience:** needs a GPA of 4.00, which the planner cannot check,
+  after 112 units. Information Security counts five semesters instead of units.
+- **MA1301/X** counts as an Unrestricted Elective.
+- **NOC courses** (`nocCredits`, `approvedCourses`). Units over the limit become Unrestricted Electives.
+
+| Course | CS | AI | BAIS, BA | Information Security |
+|---|---|---|---|---|
+| ETP3206L (16) | 12 Industry Experience | 12 Industry Experience | 12 Industry Experience | 12 Industry Experience |
+| ETP3203L (8) | 4 Breadth & Depth, as CS3882 | Electives | 4 of the dissertation's 12 | Not automatic (see below) |
+| ETP3202L (8) | Electives | Electives | 8 of the dissertation's 12 | Electives |
+| ETP3202E (8) | 8 Breadth & Depth | - | - | - |
+| ETP3202P (8), with approval | Breadth & Depth, as CS3203 | - | - | Capstone, as IFS4205 |
+
+Simplified: BAIS and BA let the other 4 units of ETP3203L count toward Programme Electives, but the
+planner puts them in Unrestricted Electives. Information Security counts ETP3203L toward "Computing
+Breadth", which its page does not define, so students must set that category themselves.
 
 ## 3. Second Majors
 

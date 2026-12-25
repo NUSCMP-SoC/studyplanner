@@ -133,9 +133,7 @@
         "IS4010",
         "ETP3201L",
         "ETP3202",
-        "ETP3202L",
         "ETP3203",
-        "ETP3203L",
         "ETP3205",
         "ETP3206",
         "ETP3206L",
@@ -150,6 +148,11 @@
       "CS",
       "IFS",
       "CP"
+    ],
+    "approvedCourses": [
+      "ETP3203L",
+      "ETP3202E",
+      "ETP3202P"
     ],
     "maxCpUnits": 12,
     "cpPrefix": "CP"
@@ -202,8 +205,7 @@
         "CS4244",
         "CS4246",
         "CS4248",
-        "CS4262",
-        "CS4263"
+        "CS4262"
       ],
       "electives": [
         "CS4220",
@@ -216,7 +218,8 @@
         "CS5242",
         "CS5260",
         "CS5340",
-        "CS5339"
+        "CS5339",
+        "CS4354"
       ]
     },
     {
@@ -252,7 +255,8 @@
         "CS4236",
         "CS4230",
         "CS4238",
-        "CS4239"
+        "CS4239",
+        "CS4105"
       ],
       "electives": [
         "CS3221",
@@ -343,7 +347,8 @@
         "CS3210",
         "CS3211",
         "CS4231",
-        "CS4223"
+        "CS4223",
+        "CS4310"
       ],
       "electives": [
         "CS5222",
@@ -382,7 +387,8 @@
         "CS3282",
         "CS4211",
         "CS4218",
-        "CS4239"
+        "CS4239",
+        "CS3227"
       ],
       "electives": [
         "CS3203",
@@ -392,11 +398,30 @@
         "CS3234",
         "CS5219",
         "CS5232",
-        "CS5272"
+        "CS5272",
+        "CS4354"
       ]
     }
   ],
+  "dissertation": {
+    "code": "CP4101",
+    "minUnitsBefore": 112
+  },
+  "nocCredits": {
+    "ETP3206L": 12,
+    "ETP3203L": 4
+  },
   "moduleCatalog": {
+    "ETP3202P": {
+      "code": "ETP3202P",
+      "name": "Innovation & Enterprise Case Study & Analysis",
+      "mcs": 8
+    },
+    "ETP3202E": {
+      "code": "ETP3202E",
+      "name": "Innovation & Enterprise Case Study & Analysis",
+      "mcs": 8
+    },
     "CS1101S": {
       "code": "CS1101S",
       "name": "Programming Methodology",
@@ -555,7 +580,7 @@
     "ETP3206L": {
       "code": "ETP3206L",
       "name": "Innovation & Enterprise Internship Programme",
-      "mcs": 12
+      "mcs": 16
     },
     "ETP3202L": {
       "code": "ETP3202L",
@@ -924,7 +949,7 @@
       "code": "MA1301",
       "name": "Introductory Mathematics",
       "mcs": 4,
-      "categoryId": "cs-foundation"
+      "categoryId": "unrestricted-electives"
     }
   ]
 }
