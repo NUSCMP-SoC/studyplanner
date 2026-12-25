@@ -1,6 +1,6 @@
 # Study Planner
 
-A study planner for NUS School of Computing (SoC) / NUS College (NUSC) students to plan
+A study planner for NUS School of Computing (SoC) students, in or outside NUS College (NUSC), to plan
 their degree, track requirements, and share their plan for review.
 
 ## Project structure
@@ -55,6 +55,13 @@ categories, a default seed plan, and named requirement rules; a `SecondaryProgra
 major or minor) is a leaner shape — just requirements and a module catalog, checked against
 whatever the student has already placed for their primary major. See `shared/types.ts` for
 the full data model, and `admin/` for the tool that authors these files.
+
+## NUS College and non-NUSC versions
+
+Each major JSON file describes the NUS College version. `shared/track.ts` derives the
+non-NUSC version (`<programme>-standard`) at load time: same programme rules, with the NUS
+College block replaced by the SoC Common Curriculum in `shared/data/standard-curriculum.json`,
+which also holds the non-NUSC sample plans. Fix a programme rule once and both versions change.
 
 ## Contributing
 

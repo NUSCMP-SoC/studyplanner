@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Major } from '@shared/types';
+import { majorsInTrack, type Track } from '@shared/track';
 
 interface Props {
   majors: Major[];
@@ -9,10 +10,16 @@ interface Props {
   onKeepCurrent: () => void;
 }
 
-type Step = 'major' | 'mode';
+type Step = 'track' | 'major' | 'mode';
+
+const TRACK_CHOICES: { track: Track; title: string; desc: string }[] = [
+  { track: 'nusc', title: 'Yes, I’m in NUS College', desc: 'Plan with the NUSC curriculum and Global Pathways.' },
+  { track: 'standard', title: 'No, I’m not in NUS College', desc: 'Plan with the School of Computing Common Curriculum.' },
+];
 
 export const OnboardingModal = ({ majors, hasExistingPlan, onChooseExample, onChooseScratch, onKeepCurrent }: Props) => {
-  const [step, setStep] = useState<Step>('major');
+  const [step, setStep] = useState<Step>('track');
+  const [track, setTrack] = useState<Track>('nusc');
   const [selectedMajorId, setSelectedMajorId] = useState<string | null>(null);
   const selectedMajor = majors.find((m) => m.id === selectedMajorId) ?? null;
 
@@ -24,14 +31,45 @@ export const OnboardingModal = ({ majors, hasExistingPlan, onChooseExample, onCh
       aria-label="Welcome"
     >
       <div className="my-auto w-full max-w-lg rounded-4xl bg-paper p-6 shadow-soft">
-        {step === 'major' ? (
+        {step === 'track' ? (
           <>
-            <h2 className="mb-1 text-base font-semibold text-ink">Welcome! Which major are you in?</h2>
+            <h2 className="mb-1 text-base font-semibold text-ink">Welcome! Are you an NUS College student?</h2>
+            <p className="mb-5 text-[11px] leading-relaxed text-muted">
+              Your degree requirements depend on this. You can change it later in Settings.
+            </p>
+            <div className="flex flex-col gap-2">
+              {TRACK_CHOICES.map((choice) => (
+                <button
+                  key={choice.track}
+                  type="button"
+                  onClick={() => {
+                    if (choice.track !== track) setSelectedMajorId(null);
+                    setTrack(choice.track);
+                    setStep('major');
+                  }}
+                  className="rounded-2xl bg-ink/5 px-4 py-3 text-left text-ink transition-colors hover:bg-ink/10"
+                >
+                  <span className="block text-sm font-medium">{choice.title}</span>
+                  <span className="block text-[11px] opacity-70">{choice.desc}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        ) : step === 'major' ? (
+          <>
+            <button
+              type="button"
+              onClick={() => setStep('track')}
+              className="mb-3 text-xs font-medium text-muted hover:text-ink"
+            >
+              ← Back
+            </button>
+            <h2 className="mb-1 text-base font-semibold text-ink">Which major are you in?</h2>
             <p className="mb-5 text-[11px] leading-relaxed text-muted">
               This sets up your planner with the right requirements and categories.
             </p>
             <div className="flex flex-col gap-2">
-              {majors.map((major) => (
+              {majorsInTrack(majors, track).map((major) => (
                 <button
                   key={major.id}
                   type="button"
@@ -87,7 +125,9 @@ export const OnboardingModal = ({ majors, hasExistingPlan, onChooseExample, onCh
               >
                 <span className="block text-sm font-medium">Start from scratch</span>
                 <span className="block text-[11px] text-muted">
-                  Only compulsory modules are pre-filled. You place everything else yourself.
+                  {track === 'nusc'
+                    ? 'Only compulsory modules are pre-filled. You place everything else yourself.'
+                    : 'Begin with an empty plan and place every module yourself.'}
                 </span>
               </button>
               {hasExistingPlan && (

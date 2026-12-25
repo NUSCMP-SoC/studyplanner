@@ -83,7 +83,7 @@ export const DISCIPLINES: Record<DisciplineId, DisciplineInfo> = {
     shortLabel: 'Inquiry',
     color: '#9f1239',
     wash: '#f0dde2',
-    description: 'NUS College seminars, ethics, writing, narratives and science & society.',
+    description: 'Seminars, ethics, writing, narratives and science & society.',
   },
   general: {
     id: 'general',

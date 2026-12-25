@@ -211,12 +211,18 @@ export const searchNusModsModules = async (
   return { acadYear, items };
 };
 
+/** Elective slots in non-NUSC sample plans; these are not NUS courses. */
+const UE_SLOT = /^UE\d+$/;
+/** NUSC sample plans reuse these real codes as elective slots. */
+const NUSC_UE_SLOT = /^GEN200[1-5]$/;
+
 export const fetchNusModsModuleDetail = async (
   moduleCode: string,
   preferredAcadYear?: string,
 ): Promise<{ acadYear: string; detail: NusModsModuleDetail }> => {
   const normalizedCode = moduleCode.trim().toUpperCase();
   if (!normalizedCode) throw new Error('Module code is required');
+  if (UE_SLOT.test(normalizedCode)) throw new Error(`${normalizedCode} is an elective slot, not a course`);
 
   const cached = detailCache.get(normalizedCode);
   if (cached && (!preferredAcadYear || cached.acadYear === preferredAcadYear)) {
@@ -297,7 +303,7 @@ export const checkSemesterAvailability = (
 export const getNusModsTimetableUrl = (sem: number, moduleCodes: string[]): string | null => {
   const cleanCodes = moduleCodes
     .map((c) => c.trim().toUpperCase())
-    .filter((c) => /^[A-Z]{2,}[A-Z0-9]*\d[A-Z0-9]*$/.test(c) && !c.startsWith('GEN'));
+    .filter((c) => /^[A-Z]{2,}[A-Z0-9]*\d[A-Z0-9]*$/.test(c) && !UE_SLOT.test(c) && !NUSC_UE_SLOT.test(c));
   if (cleanCodes.length === 0) return null;
   const semSlug = sem === 1 ? 'sem-1' : sem === 2 ? 'sem-2' : sem === 3 ? 'st-i' : 'st-ii';
   const query = cleanCodes.map((code) => `${encodeURIComponent(code)}=`).join('&');

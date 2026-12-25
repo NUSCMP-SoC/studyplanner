@@ -4,6 +4,7 @@ import type {
   SecondaryProgramme,
   SpecialProgramme,
 } from '@shared/types';
+import { TRACK_LABELS, getTrack, listsMajor, majorIdInTrack, majorsInTrack, type Track } from '@shared/track';
 import { DOUBLE_DEGREES } from '../lib/programmes';
 import { BatchBadge } from './BatchBadge';
 import { Dropdown } from './Dropdown';
@@ -76,6 +77,7 @@ export const SettingsSidebar = ({
   onSectionChange,
 }: SettingsSidebarProps) => {
   const major = majors.find((candidate) => candidate.id === majorId);
+  const track = getTrack(majorId);
   const field =
     'rounded-xl bg-canvas border border-line/40 px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-accent w-full';
 
@@ -137,6 +139,22 @@ export const SettingsSidebar = ({
         </div>}
         {activeSection === 'degrees' && <div className="flex flex-col gap-5">
           <h3 className="text-base font-semibold">Your degrees</h3>
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-2 text-sm text-muted font-medium">Curriculum</legend>
+            <div className="grid grid-cols-2 gap-1 rounded-xl bg-canvas p-1">
+              {(['nusc', 'standard'] as Track[]).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={track === option}
+                  onClick={() => track !== option && onSwitchMajor(majorIdInTrack(majorId, option))}
+                  className={`min-h-11 rounded-lg px-2 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink ${track === option ? 'bg-ink text-canvas' : 'text-muted'}`}
+                >
+                  {TRACK_LABELS[option]}
+                </button>
+              ))}
+            </div>
+          </fieldset>
           <label className="flex flex-col gap-2">
             <span className="text-sm text-muted font-medium">Primary Major</span>
             <Dropdown
@@ -145,7 +163,7 @@ export const SettingsSidebar = ({
               value={majorId}
               onChange={onSwitchMajor}
               className={field}
-              options={majors.map((item) => ({ value: item.id, label: item.label }))}
+              options={majorsInTrack(majors, track).map((item) => ({ value: item.id, label: item.label }))}
             />
           </label>
           {major && (
@@ -159,8 +177,8 @@ export const SettingsSidebar = ({
             Second degree
             <select aria-label="Second degree" value={doubleDegreeId ?? ''} onChange={e => setDoubleDegreeId(e.target.value || null)} className="w-full rounded-xl border border-line/40 bg-canvas px-3 py-2.5 text-base sm:text-sm font-normal">
               <option value="">None</option>
-              <optgroup label="Matches your primary major">{DOUBLE_DEGREES.filter(p => p.primaryIds.includes(majorId)).map(p => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>
-              <optgroup label="Other NUS combinations · planning only">{DOUBLE_DEGREES.filter(p => !p.primaryIds.includes(majorId)).map(p => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>
+              <optgroup label="Matches your primary major">{DOUBLE_DEGREES.filter(p => listsMajor(p.primaryIds, majorId)).map(p => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>
+              <optgroup label="Other NUS combinations · planning only">{DOUBLE_DEGREES.filter(p => !listsMajor(p.primaryIds, majorId)).map(p => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>
             </select>
           </label>
 
@@ -174,7 +192,7 @@ export const SettingsSidebar = ({
             <div className="pt-4"><ProgrammePicker label="Minors" programmes={minors} selectedIds={minorIds} onToggle={toggleMinorId} majorId={majorId} secondMajorId={secondMajorId} minorIds={minorIds} max={3} /></div>
           </details>
         </div>}
-        {activeSection === 'pathways' && <PathwayPicker selected={specialProgrammes} onToggle={togglePathway} />}
+        {activeSection === 'pathways' && <PathwayPicker track={track} selected={specialProgrammes} onToggle={togglePathway} />}
       </section>
       {activeSection === 'profile' && <button type="button" onClick={onResetPlan} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-canvas shadow-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" /></svg>

@@ -303,6 +303,24 @@ Source: comp.nus.edu.sg/programmes/ug/isc/curr/, fetched live 2026-07-10.
 
 ---
 
+### 2.6 Non-NUSC versions — `<programme>-standard`
+
+Derived from 2.1–2.5 by `shared/track.ts`. The 52 MC NUS College block is replaced by the
+40 MC SoC Common Curriculum, and unrestricted electives grow to fill 160 MC. Checked on
+25 December 2026 against the AY2026/27 per-cohort pages (e.g.
+[CS](https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-26-27/)) and the
+[SoC Common Curriculum](https://www.comp.nus.edu.sg/cug/soc-22-23/).
+
+| Programme | Common curriculum | Programme | Unrestricted electives |
+|---|---|---|---|
+| CS, AI, BAIS, BA | 40 | 80 | 40 |
+| Information Security | 40 | 84 | 36 |
+
+- Common curriculum: six University pillars (24), IS1108 (4), and three ID/CD courses (12) with at
+  least two ID and at most one CD.
+- BT1101 fills Data Literacy for BA and BAIS, so BA Foundation is 48 MC here rather than 52.
+- NOC waives nothing here: the MCE waivers in Section 1 are for NUSC requirements only.
+
 ## 3. Second Majors
 
 All 7 second-major programmes are `kind: "second-major"`, `mcTarget: 40`. Per Section 1's double

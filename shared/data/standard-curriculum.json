@@ -1,0 +1,179 @@
+{
+  "sourceUrl": "https://www.comp.nus.edu.sg/cug/soc-22-23/",
+  "reviewedOn": "2026-12-25",
+  "mcTarget": 40,
+  "interdisciplinary": ["CDE2501", "EG2501", "DTK1234", "EG1311", "IE2141", "PF1101", "PF1101A", "IS1128", "IS2218", "IS2238", "HSH1000", "HSS1000", "HSA1000", "HSI1000", "HSI2001", "HSI2002", "HSI2003", "HSI2004", "HSI2005", "HSI2007", "HSI2008", "HSI2009", "HSI2010", "HSI2011", "HSI2013", "HSI2014"],
+  "crossDisciplinary": ["ACC1701", "ACC1701X", "ACC1701XA", "ACC1701XB", "ACC1701XC", "ACC1701XD", "DAO2703", "MNO1706X", "SC1101E", "EL1101E", "PE2101P", "GE2103", "XD3103", "GE3253", "GE3255", "GE3256", "SPH2002", "SC2226", "NUR1113A", "CDE2300", "CDE2310", "EG2201A", "EG2310", "PC*", "CM*", "LSM*", "ZB*"],
+  "moduleCatalog": {
+    "GEA1000": { "code": "GEA1000", "name": "Quantitative Reasoning with Data", "mcs": 4 },
+    "BT1101": { "code": "BT1101", "name": "Introduction to Business Analytics", "mcs": 4 },
+    "ST1131": { "code": "ST1131", "name": "Introduction to Statistics and Statistical Computing", "mcs": 4 },
+    "DSA1101": { "code": "DSA1101", "name": "Introduction to Data Science", "mcs": 4 },
+    "ES2660": { "code": "ES2660", "name": "Communicating in the Information Age", "mcs": 4 },
+    "GEC1015": { "code": "GEC1015", "name": "Public Health in Action", "mcs": 4 },
+    "GES1035": { "code": "GES1035", "name": "Singapore: Imagining the Next 50 Years", "mcs": 4 },
+    "GEN2006": { "code": "GEN2006", "name": "Communications for Inter-generational Engagement", "mcs": 4 },
+    "GEX1005": { "code": "GEX1005", "name": "Public Speaking and Critical Reasoning", "mcs": 4 },
+    "CDE2501": { "code": "CDE2501", "name": "Sustainable Systems for Liveable Cities", "mcs": 4 },
+    "EG2501": { "code": "EG2501", "name": "Liveable Cities", "mcs": 4 },
+    "DTK1234": { "code": "DTK1234", "name": "Design Thinking", "mcs": 4 },
+    "EG1311": { "code": "EG1311", "name": "Design and Make", "mcs": 4 },
+    "IE2141": { "code": "IE2141", "name": "Systems Thinking and Dynamics", "mcs": 4 },
+    "PF1101": { "code": "PF1101", "name": "Fundamentals of Project Management", "mcs": 4 },
+    "PF1101A": { "code": "PF1101A", "name": "Project Management and Finance", "mcs": 4 },
+    "IS1128": { "code": "IS1128", "name": "IT, Management and Organisation", "mcs": 4 },
+    "IS2218": { "code": "IS2218", "name": "Digital Platforms for Business", "mcs": 4 },
+    "IS2238": { "code": "IS2238", "name": "Economics of IT and AI", "mcs": 4 },
+    "HSH1000": { "code": "HSH1000", "name": "The Human Condition", "mcs": 4 },
+    "HSS1000": { "code": "HSS1000", "name": "Understanding Social Complexity", "mcs": 4 },
+    "HSA1000": { "code": "HSA1000", "name": "Asian Interconnections", "mcs": 4 },
+    "HSI1000": { "code": "HSI1000", "name": "How Science Works, Why Science Works", "mcs": 4 },
+    "HSI2001": { "code": "HSI2001", "name": "Scientific Inquiry & Health: Good Science, Bad Science", "mcs": 4 },
+    "HSI2002": { "code": "HSI2002", "name": "Inquiry into Current Sporting Beliefs and Practices", "mcs": 4 },
+    "HSI2003": { "code": "HSI2003", "name": "From DNA to Gene Therapy", "mcs": 4 },
+    "HSI2004": { "code": "HSI2004", "name": "Cell Based Proteins for a Sustainable Future", "mcs": 4 },
+    "HSI2005": { "code": "HSI2005", "name": "Our Science Stories and You", "mcs": 4 },
+    "HSI2007": { "code": "HSI2007", "name": "Deconstructing Food", "mcs": 4 },
+    "HSI2008": { "code": "HSI2008", "name": "A Brief History of Science & Why Things Often Go Wrong", "mcs": 4 },
+    "HSI2009": { "code": "HSI2009", "name": "What is a Planet?", "mcs": 4 },
+    "HSI2010": { "code": "HSI2010", "name": "New Worlds Beyond Earth", "mcs": 4 },
+    "HSI2011": { "code": "HSI2011", "name": "The World of Quantum", "mcs": 4 },
+    "HSI2013": { "code": "HSI2013", "name": "The Science of Music", "mcs": 4 },
+    "HSI2014": { "code": "HSI2014", "name": "Science, Medical Technology and Society", "mcs": 4 },
+    "ACC1701": { "code": "ACC1701", "name": "Accounting for Decision Makers", "mcs": 4 },
+    "ACC1701X": { "code": "ACC1701X", "name": "Accounting for Decision Makers", "mcs": 4 },
+    "ACC1701XA": { "code": "ACC1701XA", "name": "Accounting for Decision Makers", "mcs": 4 },
+    "ACC1701XB": { "code": "ACC1701XB", "name": "Accounting for Decision Makers", "mcs": 4 },
+    "ACC1701XC": { "code": "ACC1701XC", "name": "Accounting for Decision Makers", "mcs": 4 },
+    "ACC1701XD": { "code": "ACC1701XD", "name": "Accounting for Decision Makers", "mcs": 4 },
+    "DAO2703": { "code": "DAO2703", "name": "Operations and Technology Management", "mcs": 4 },
+    "MNO1706X": { "code": "MNO1706X", "name": "Organisational Behaviour", "mcs": 4 },
+    "SC1101E": { "code": "SC1101E", "name": "Making Sense of Society", "mcs": 4 },
+    "EL1101E": { "code": "EL1101E", "name": "The Nature of Language", "mcs": 4 },
+    "PE2101P": { "code": "PE2101P", "name": "Introduction to Philosophy, Politics, and Economics", "mcs": 4 },
+    "GE2103": { "code": "GE2103", "name": "Our Planet: An Earth System Science Perspective", "mcs": 4 },
+    "XD3103": { "code": "XD3103", "name": "Planet Earth", "mcs": 4 },
+    "GE3253": { "code": "GE3253", "name": "Weather and Climate", "mcs": 4 },
+    "GE3255": { "code": "GE3255", "name": "Aquatic, Riparian and Coastal Systems", "mcs": 4 },
+    "GE3256": { "code": "GE3256", "name": "Earth Surface Processes, Landforms and Ecosystems", "mcs": 4 },
+    "SPH2002": { "code": "SPH2002", "name": "Public Health and Epidemiology", "mcs": 4 },
+    "SC2226": { "code": "SC2226", "name": "Sociology of Mental Health", "mcs": 4 },
+    "NUR1113A": { "code": "NUR1113A", "name": "Healthy Ageing and Well-being", "mcs": 4 },
+    "CDE2300": { "code": "CDE2300", "name": "Product Design and Innovation", "mcs": 4 },
+    "CDE2310": { "code": "CDE2310", "name": "Fundamentals of Systems Design", "mcs": 4 },
+    "EG2201A": { "code": "EG2201A", "name": "User-Centred Collaborative Design", "mcs": 4 },
+    "EG2310": { "code": "EG2310", "name": "Fundamentals of Systems Design", "mcs": 4 },
+    "UE1": { "code": "UE1", "name": "Unrestricted Elective 1", "mcs": 4 },
+    "UE2": { "code": "UE2", "name": "Unrestricted Elective 2", "mcs": 4 },
+    "UE3": { "code": "UE3", "name": "Unrestricted Elective 3", "mcs": 4 },
+    "UE4": { "code": "UE4", "name": "Unrestricted Elective 4", "mcs": 4 },
+    "UE5": { "code": "UE5", "name": "Unrestricted Elective 5", "mcs": 4 },
+    "UE6": { "code": "UE6", "name": "Unrestricted Elective 6", "mcs": 4 },
+    "UE7": { "code": "UE7", "name": "Unrestricted Elective 7", "mcs": 4 },
+    "UE8": { "code": "UE8", "name": "Unrestricted Elective 8", "mcs": 4 },
+    "UE9": { "code": "UE9", "name": "Unrestricted Elective 9", "mcs": 4 },
+    "UE10": { "code": "UE10", "name": "Unrestricted Elective 10", "mcs": 4 }
+  },
+  "programmes": {
+    "computer-science": {
+      "critique": {
+        "name": "Critique and Expression (ES2660 / UTW / RVX)",
+        "fulfilledBy": ["ES2660", "UTW*", "RVX*"]
+      },
+      "data": {
+        "name": "Data Literacy (GEA1000 / BT1101 / ST1131 / DSA1101)",
+        "fulfilledBy": ["GEA1000", "BT1101", "ST1131", "DSA1101"]
+      },
+      "plan": [
+        ["CS1101S", "CS1231S", "MA1521", "IS1108", "GEA1000"],
+        ["CS2030S", "CS2040S", "MA1522", "ES2660", "GEC1015"],
+        ["CS2100", "CS2109S", "ST2334", "GES1035", "IS1128"],
+        ["CS2101", "CS2103T", "CS2106", "CS3243", "GEN2006", "DTK1234"],
+        ["CS3230", "CS3244", "HSS1000", "UE1", "UE2"],
+        ["CP3880", "UE3"],
+        ["CS4243", "CS4246", "CS4248", "UE4", "UE5"],
+        ["UE6", "UE7", "UE8", "UE9", "UE10"]
+      ]
+    },
+    "artificial-intelligence": {
+      "critique": {
+        "name": "Critique and Expression (ES2660 / UTW)",
+        "fulfilledBy": ["ES2660", "UTW*"]
+      },
+      "data": {
+        "name": "Data Literacy (GEA1000 / BT1101 / ST1131 / DSA1101)",
+        "fulfilledBy": ["GEA1000", "BT1101", "ST1131", "DSA1101"]
+      },
+      "plan": [
+        ["CS1101S", "CS1231S", "MA1521", "IS1108", "GEA1000"],
+        ["CS2030S", "CS2040S", "MA1522", "ST2334", "ES2660"],
+        ["CS2109S", "CS2251", "GEC1015", "GES1035", "IS1128"],
+        ["CS2101", "CS2103T", "CS3230", "CS3263", "GEN2006", "DTK1234"],
+        ["CS3264", "CS3268", "CS4278", "HSS1000", "UE1"],
+        ["CP3880", "UE2"],
+        ["CS4243", "CS4246", "UE3", "UE4", "UE5"],
+        ["UE6", "UE7", "UE8", "UE9", "UE10"]
+      ]
+    },
+    "business-ai-systems": {
+      "critique": {
+        "name": "Critique and Expression (GEX)",
+        "fulfilledBy": ["GEX*"]
+      },
+      "data": {
+        "name": "Data Literacy (BT1101)",
+        "fulfilledBy": ["BT1101"]
+      },
+      "plan": [
+        ["CS1010A", "MA1521", "IS1108", "BT1101", "GEC1015"],
+        ["CS2030", "CS2040", "MA1522", "GEX1005", "GES1035"],
+        ["BT2102", "IS2101", "IS2108", "ST2334", "IS1128"],
+        ["IS2109", "IS3103", "GEN2006", "DTK1234", "HSS1000", "UE1"],
+        ["IS3240", "IS4246", "IS4301", "UE2", "UE3"],
+        ["CP3880", "UE4"],
+        ["IS4108", "IS4250", "IS4302", "UE5"],
+        ["UE6", "UE7", "UE8", "UE9", "UE10"]
+      ]
+    },
+    "business-analytics": {
+      "critique": {
+        "name": "Critique and Expression (GEX)",
+        "fulfilledBy": ["GEX*"]
+      },
+      "data": {
+        "name": "Data Literacy (BT1101)",
+        "fulfilledBy": ["BT1101"]
+      },
+      "plan": [
+        ["CS1010A", "BT1101", "MA1521", "IS1108", "GEC1015"],
+        ["CS2030", "CS2040", "MA1522", "GEX1005", "GES1035"],
+        ["BT2101", "BT2102", "IS2101", "ST2334", "IS1128"],
+        ["BT3103", "IS3103", "GEN2006", "DTK1234", "HSS1000", "UE1"],
+        ["CS3244", "BT4211", "BT4222", "UE2", "UE3"],
+        ["CP3880", "UE4"],
+        ["BT4103", "BT4212", "IS4302", "UE5"],
+        ["UE6", "UE7", "UE8", "UE9", "UE10"]
+      ]
+    },
+    "information-security": {
+      "critique": {
+        "name": "Critique and Expression (GEX)",
+        "fulfilledBy": ["GEX*"]
+      },
+      "data": {
+        "name": "Data Literacy (GEA1000 / BT1101 / ST1131 / DSA1101)",
+        "fulfilledBy": ["GEA1000", "BT1101", "ST1131", "DSA1101"]
+      },
+      "plan": [
+        ["CS1010", "CS1231S", "MA1521", "IS1108", "GEA1000"],
+        ["CS2030", "CS2040C", "MA1522", "GEX1005", "GEC1015"],
+        ["CS2100", "CS2105", "CS2107", "ST2334", "IS1128"],
+        ["CS2101", "CS2103T", "CS2106", "GES1035", "GEN2006", "DTK1234"],
+        ["CS3235", "CS4236", "HSS1000", "UE1", "UE2"],
+        ["CP3880", "IS4231"],
+        ["IFS4205", "CS4238", "UE3", "UE4"],
+        ["UE5", "UE6", "UE7", "UE8", "UE9"]
+      ]
+    }
+  }
+}

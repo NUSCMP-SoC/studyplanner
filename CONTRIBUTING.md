@@ -148,7 +148,6 @@ If you are looking for ways to contribute, here are a few high-impact areas acro
 
 ### 4. Curriculum Coverage & Engine Rules
 * **Missing Minors & Second Majors:** Add JSON definitions for remaining NUS programmes across CDE, CHS, Business, and Science using the `admin/` tool.
-* **Standard (Non-NUSC) Sample Plans:** Create complete 4-year default study plans for standard SoC tracks (CS, BZA, InfoSec without NUS College modules).
 * **CS Focus Area Tracking:** Build automated graduation checks for Computer Science breadth and depth focus area requirements.
 * **Same-Semester Prerequisite Warnings:** Surface an alert if a prerequisite course is scheduled in the exact same semester as a course that depends on it.
 * **S/U Option Calculator:** Track exercised S/U credits against remaining first-year and senior allowances.

@@ -1,4 +1,5 @@
 import { normalizeSpecialProgrammes, getNocDuration, getMceWaiverCount } from '@shared/pathways';
+import { getTrack } from '@shared/track';
 import type {
   Major,
   StudentSemester,
@@ -25,12 +26,42 @@ export const createEmptySemesters = (): StudentSemester[] =>
 
 export type PlanTemplate = 'standard' | 'poly-accelerated' | 'poly-balanced';
 
+/** Advanced standing assumed by the polytechnic sample plans. */
+const POLY_UE_MCS = 20;
+
+/** Non-NUSC plans hold more electives than polytechnic credits cover, so only
+ * 20 MC of placeholders go: the whole final semester when accelerating, or at
+ * most one per semester per pass, latest first, when keeping four years. */
+const standardPolyEntries = (major: Major, accelerated: boolean): DefaultPlanEntry[] => {
+  const isElective = (entry: DefaultPlanEntry) => entry.categoryId === 'unrestricted-electives';
+  if (accelerated) {
+    return major.defaultPlan.filter((entry) => !(entry.year === 4 && entry.sem === 2 && isElective(entry)));
+  }
+  const entries = [...major.defaultPlan];
+  let remaining = POLY_UE_MCS;
+  while (remaining > 0 && entries.some(isElective)) {
+    for (let term = 7; term >= 0 && remaining > 0; term--) {
+      const index = entries.findIndex(
+        (entry) => isElective(entry) && (entry.year - 1) * 2 + entry.sem - 1 === term,
+      );
+      if (index < 0) continue;
+      remaining -= major.moduleCatalog[entries[index].moduleCode]?.mcs ?? 4;
+      entries.splice(index, 1);
+    }
+  }
+  return entries;
+};
+
 export const getPlanTemplateEntries = (
   major: Major,
   template: PlanTemplate = 'standard',
 ): DefaultPlanEntry[] => {
   if (template === 'standard') {
     return major.defaultPlan;
+  }
+
+  if (getTrack(major.id) === 'standard') {
+    return standardPolyEntries(major, template === 'poly-accelerated');
   }
 
   // Both polytechnic plans drop generic unrestricted electives (pre-satisfied by 20 MC Poly APCs)

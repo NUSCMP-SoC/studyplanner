@@ -1,5 +1,6 @@
 import { normalizeAllocationPreferences } from '@shared/allocationPreferences';
 import { normalizeSpecialProgrammes, getNocDuration, toggleSpecialProgramme } from '@shared/pathways';
+import { toStandardMajor } from '@shared/track';
 import { expandProgrammes, normalizeDoubleDegreeId } from '../lib/programmes';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import type {
@@ -40,8 +41,11 @@ const DEFAULT_MAJOR_ID = 'computer-science-nusc';
 /** How long a deleted module stays undoable before the toast dismisses itself. */
 const UNDO_DELETE_MS = 6000;
 
-export const loadMajors = (): Major[] =>
-  Object.values(majorModules).map((m) => (m as { default: Major }).default);
+/** The authored NUSC majors, followed by the non-NUSC versions derived from them. */
+export const loadMajors = (): Major[] => {
+  const nuscMajors = Object.values(majorModules).map((m) => (m as { default: Major }).default);
+  return [...nuscMajors, ...nuscMajors.flatMap((major) => toStandardMajor(major) ?? [])];
+};
 
 export const loadSecondMajors = (): SecondaryProgramme[] =>
   expandProgrammes('second-major', Object.values(secondMajorModules).map((m) => (m as { default: SecondaryProgramme }).default));

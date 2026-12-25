@@ -6,14 +6,14 @@ import type {
   StudentSemester,
   WaivedModule,
 } from '@shared/types';
+import { getTrack, majorsInTrack } from '@shared/track';
 import {
   GALLERY_KINDS,
-  PATHWAY_INFO,
   buildNocPreviews,
   collectFaculties,
   filterProgrammes,
-  getPathwayInfo,
   matchesPathwayQuery,
+  pathwaysForTrack,
   programmeKindLabel,
   secondarySelectionBlock,
   type GalleryKind,
@@ -63,27 +63,30 @@ export const ExploreGallery = ({
   const [school, setSchool] = useState('');
   const [detail, setDetail] = useState<ExploreDetail | null>(null);
 
+  const track = getTrack(majorId);
+  const trackMajors = useMemo(() => majorsInTrack(majors, track), [majors, track]);
+  const pathways = pathwaysForTrack(track);
   const secondaryProgrammes = kind === 'second-major' ? secondMajors : kind === 'minor' ? minors : [];
   const faculties = useMemo(() => collectFaculties(secondaryProgrammes), [secondaryProgrammes]);
   const visibleMajors = useMemo(
-    () => (kind === 'major' ? filterProgrammes(majors, query, school) : []),
-    [kind, majors, query, school],
+    () => (kind === 'major' ? filterProgrammes(trackMajors, query, school) : []),
+    [kind, trackMajors, query, school],
   );
   const visibleSecondary = useMemo(
     () => (secondaryProgrammes.length > 0 ? filterProgrammes(secondaryProgrammes, query, school) : []),
     [secondaryProgrammes, query, school],
   );
   const visiblePathways = useMemo(
-    () => (kind === 'overseas' ? PATHWAY_INFO.filter((info) => matchesPathwayQuery(info, query)) : []),
-    [kind, query],
+    () => (kind === 'overseas' ? pathways.filter((info) => matchesPathwayQuery(info, query)) : []),
+    [kind, pathways, query],
   );
   const nocPreviews = useMemo(() => buildNocPreviews(majors, majorId), [majors, majorId]);
 
   const counts: Record<GalleryKind, number> = {
-    major: majors.length,
+    major: trackMajors.length,
     'second-major': secondMajors.length,
     minor: minors.length,
-    overseas: PATHWAY_INFO.length,
+    overseas: pathways.length,
   };
   const total = counts[kind];
   const shown = kind === 'major' ? visibleMajors.length : kind === 'overseas' ? visiblePathways.length : visibleSecondary.length;
@@ -173,7 +176,9 @@ export const ExploreGallery = ({
 
       {kind === 'major' && (
         <p className="text-xs text-muted">
-          The five NUS College computing majors supported by this planner.
+          {track === 'nusc'
+            ? 'The five NUS College computing majors supported by this planner.'
+            : 'The five School of Computing majors supported by this planner.'}
         </p>
       )}
 
@@ -272,7 +277,7 @@ export const ExploreGallery = ({
               return (
                 <li key={info.id} className="min-w-0">
                   <GalleryCard
-                    title={getPathwayInfo(info.id)?.label ?? info.label}
+                    title={info.label}
                     typeLabel={info.kind === 'noc' ? 'NOC' : 'Global pathway'}
                     faculty={info.kind === 'noc' ? 'NUS Overseas Colleges' : 'NUS College'}
                     meta={info.shortEffect}

@@ -1,4 +1,5 @@
 import type { SecondaryProgramme } from '@shared/types';
+import { listsMajor } from '@shared/track';
 import directory from '@shared/data/programme-directory.json';
 
 // Editorial shortcuts, not an enrolment ranking: NUS does not publish one here.
@@ -20,7 +21,7 @@ export const expandProgrammes = (kind: SecondaryProgramme['kind'], existing: Sec
 };
 
 export const programmeRestriction = (programme: SecondaryProgramme, majorId: string, secondMajorId: string | null, minorIds: string[]): string | undefined => {
-  if (programme.excludedPrimaryIds?.includes(majorId)) return 'Not offered with your primary major.';
+  if (listsMajor(programme.excludedPrimaryIds, majorId)) return 'Not offered with your primary major.';
   if (programme.kind === 'minor' && secondMajorId === programme.id) return 'Already selected as your second major.';
   if (programme.kind === 'second-major' && minorIds.includes(programme.id)) return 'Remove the minor in this subject first.';
   if (programme.notes?.includes('Semester 2 AY2026/27')) return 'Offered from Semester 2, AY2026/27.';
