@@ -1,8 +1,9 @@
+import { listsMajor } from '@shared/track';
 import { DOUBLE_DEGREES, DDP_FRAMEWORK } from '../lib/programmes';
 export const DoubleDegreePanel = ({ id, majorId, totalUnits }: { id: string; majorId: string; totalUnits: number }) => {
   const programme = DOUBLE_DEGREES.find(p => p.id === id);
   if (!programme) return null;
-  const compatible = programme.primaryIds.includes(majorId);
+  const compatible = listsMajor(programme.primaryIds, majorId);
   return <section className="rounded-2xl border border-line/40 bg-paper/50 p-4 text-xs">
     <h3 className="font-semibold">Double degree · {programme.label}</h3>
     <p className="mt-2 font-medium text-amber-900">Planning only · degree-specific graduation checks are not yet available.</p>

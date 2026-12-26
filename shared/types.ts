@@ -81,6 +81,8 @@ export interface BreadthDepthConfig {
   technicalElectives?: TechnicalElectivesRule;
   /** Allowed code prefixes for every non-Industry-Experience course. */
   allowedPrefixes: string[];
+  /** Courses outside those prefixes that the department counts, e.g. NOC mappings. */
+  approvedCourses?: string[];
   /** Max units of courses matching `cpPrefix`, excluding Industry Experience. */
   maxCpUnits: number;
   cpPrefix: string;
@@ -146,6 +148,14 @@ export type AllocationPreferences = Record<string, Record<string, AllocationChoi
 
 export type WaivedModule = PlacedModule;
 
+export interface DissertationRule {
+  code: string;
+  /** To replace Industry Experience, units to complete before starting it. */
+  minUnitsBefore?: number;
+  /** As above, for programmes that count regular semesters instead. */
+  minSemestersBefore?: number;
+}
+
 export interface Major {
   id: string;
   label: string;
@@ -161,6 +171,11 @@ export interface Major {
   focusAreas?: FocusArea[];
   breadthDepth?: BreadthDepthConfig;
   programmeElectives?: ProgrammeElectivesConfig;
+  /** Needed for Honours (Highest Distinction); can replace Industry Experience at GPA 4.00+. */
+  dissertation?: DissertationRule;
+  /** Units of a NOC course that can count toward the programme, by course code.
+   * The rest of its units are Unrestricted Electives. */
+  nocCredits?: Record<string, number>;
   /** Module groups that must share the same semester placement. */
   sameSemesterGroups?: string[][];
   moduleCatalog: Record<string, Module>;

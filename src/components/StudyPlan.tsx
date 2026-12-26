@@ -6,6 +6,7 @@ import { RequirementAllocationPanel } from './RequirementAllocationPanel';
 import { APP_DESTINATION_LABELS, type AppDestination } from '../lib/navigation';
 import { MUTED } from '../lib/colors';
 import { buildShareLink } from '@shared/share';
+import { TRACK_LABELS, getTrack, majorsInTrack } from '@shared/track';
 import { AppSidebar } from './AppSidebar';
 import { SettingsPanel } from './SettingsPanel';
 import type { SettingsSection } from './SettingsSidebar';
@@ -273,6 +274,8 @@ export const StudyPlan = ({
     if (id === majorId) return;
     setPendingMajorId(id);
   };
+
+  const changesTrack = pendingMajorId !== null && getTrack(pendingMajorId) !== getTrack(majorId);
 
   const confirmSwitchMajor = () => {
     if (!pendingMajorId) return;
@@ -576,14 +579,16 @@ export const StudyPlan = ({
 
         {pendingMajorId && (
           <AppDialog
-            title="Switch major?"
+            title={changesTrack ? `Switch to ${TRACK_LABELS[getTrack(pendingMajorId)]}?` : 'Switch major?'}
             onClose={() => setPendingMajorId(null)}
             actions={[
               { label: 'Stay here', onClick: () => setPendingMajorId(null), variant: 'primary' },
-              { label: 'Switch major', onClick: confirmSwitchMajor, variant: 'danger' },
+              { label: changesTrack ? 'Switch' : 'Switch major', onClick: confirmSwitchMajor, variant: 'danger' },
             ]}
           >
-            Switching major will reset your plan.
+            {changesTrack && !isReviewMode
+              ? 'Each curriculum keeps its own plan. Your current plan is saved, and you can switch back to it any time.'
+              : 'Switching major will reset your plan.'}
           </AppDialog>
         )}
 
@@ -755,7 +760,7 @@ const MajorHeaderSelect = ({
       ariaLabel="Major"
       value={majorId}
       onChange={onChange}
-      options={majors.map((item) => ({ value: item.id, label: item.label }))}
+      options={majorsInTrack(majors, getTrack(majorId)).map((item) => ({ value: item.id, label: item.label }))}
     />
     {major.specialisation && (
       <span className="text-xs leading-tight text-muted">{major.specialisation}</span>

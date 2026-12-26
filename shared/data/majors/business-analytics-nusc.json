@@ -344,6 +344,15 @@
       }
     ]
   },
+  "dissertation": {
+    "code": "BT4101",
+    "minUnitsBefore": 112
+  },
+  "nocCredits": {
+    "ETP3206L": 12,
+    "ETP3202L": 8,
+    "ETP3203L": 4
+  },
   "moduleCatalog": {
     "CS1010A": {
       "code": "CS1010A",
@@ -668,7 +677,7 @@
     "ETP3206L": {
       "code": "ETP3206L",
       "name": "Innovation & Enterprise Internship Programme",
-      "mcs": 12
+      "mcs": 16
     },
     "ETP3202L": {
       "code": "ETP3202L",
@@ -1036,7 +1045,7 @@
       "code": "MA1301",
       "name": "Introductory Mathematics",
       "mcs": 4,
-      "categoryId": "cs-foundation"
+      "categoryId": "unrestricted-electives"
     }
   ]
 }

@@ -6,7 +6,8 @@ import type {
   StudentSemester,
   WaivedModule,
 } from '@shared/types';
-import { getMceWaiverCount } from '@shared/pathways';
+import { getMceWaiverCount, STANDARD_PATHWAYS } from '@shared/pathways';
+import { getTrack, type Track } from '@shared/track';
 import { programmeRestriction } from './programmes';
 import { applyNocAdjustment, computeRequirements, computeUeTarget } from './studyPlan';
 
@@ -254,7 +255,8 @@ export interface NocPreview {
  * impossible for callers. */
 export const buildNocPreviews = (majors: Major[], majorId: string): NocPreview[] => {
   const baseMajor = majors.find((major) => major.id === majorId);
-  if (!baseMajor) return [];
+  // Outside NUS College there are no MCEs to waive, so nothing to preview.
+  if (!baseMajor || getTrack(majorId) === 'standard') return [];
 
   const defaultMceNeed =
     baseMajor.requirements.find((requirement) => requirement.name.startsWith('Making Connections'))
@@ -400,8 +402,28 @@ export const PATHWAY_INFO: PathwayInfo[] = [
   },
 ];
 
-export const getPathwayInfo = (id: SpecialProgramme): PathwayInfo | undefined =>
-  PATHWAY_INFO.find((info) => info.id === id);
+const STANDARD_PATHWAY_INFO: PathwayInfo[] = PATHWAY_INFO
+  .filter((info) => STANDARD_PATHWAYS.includes(info.id))
+  .map((info) => ({
+    ...info,
+    shortEffect: 'No course credit automatically',
+    effects: info.kind === 'noc'
+      ? [
+          'Selecting NOC does not change your degree requirements or award course credits on its own.',
+          'Place approved NOC courses on the plan to count them. For computing majors, 12 of the 16 units of ETP3206L can count toward Industry Experience.',
+        ]
+      : [
+          'Selecting SEP does not change your degree requirements or award course credits on its own.',
+          'Place your approved course mappings on the plan to count them.',
+        ],
+    links: info.links.filter((link) => link.url === NOC_INTERNSHIP_URL),
+  }));
+
+export const pathwaysForTrack = (track: Track): PathwayInfo[] =>
+  track === 'nusc' ? PATHWAY_INFO : STANDARD_PATHWAY_INFO;
+
+export const getPathwayInfo = (id: SpecialProgramme, track: Track = 'nusc'): PathwayInfo | undefined =>
+  pathwaysForTrack(track).find((info) => info.id === id);
 
 export const matchesPathwayQuery = (info: PathwayInfo, query: string): boolean => {
   const needle = query.trim().toLowerCase();

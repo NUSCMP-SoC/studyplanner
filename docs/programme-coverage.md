@@ -1,6 +1,6 @@
 # NUS programme catalogue and requirement coverage
 
-Catalogue reviewed on 5 November 2026. The primary curricula remain the five NUS College computing programmes already supported by this planner.
+Catalogue reviewed on 5 November 2026. The primary curricula are five computing programmes, each in an NUS College and a non-NUSC version.
 
 ## Official directories
 

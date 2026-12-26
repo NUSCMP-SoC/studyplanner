@@ -5,6 +5,8 @@ export const PATHWAY_OPTIONS: { id: SpecialProgramme; label: string }[] = [
   { id: 'regional-iex', label: 'Regional IEx' }, { id: 'siip', label: 'SIIP' },
   { id: 'noc-3-month', label: '3 months' }, { id: 'noc-6-month', label: '6 months' }, { id: 'noc-1-year', label: '1 year' },
 ];
+/** Pathways open to students outside NUS College; the rest are NUSC programmes. */
+export const STANDARD_PATHWAYS: SpecialProgramme[] = ['sep', 'noc-3-month', 'noc-6-month', 'noc-1-year'];
 export const isSpecialProgramme = (value: unknown): value is SpecialProgramme =>
   PATHWAY_OPTIONS.some(option => option.id === value);
 

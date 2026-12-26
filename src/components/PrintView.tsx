@@ -9,7 +9,7 @@ import type {
   SpecialProgramme,
 } from '@shared/types';
 import type { RequirementStatus, Stats } from '../lib/studyPlan';
-import { computeRequirements, computeBreadthDepth, computeProgrammeElectives, computeUeTarget } from '../lib/studyPlan';
+import { computeRequirements, computeBreadthDepth, computeDegreeRules, computeProgrammeElectives, computeUeTarget } from '../lib/studyPlan';
 
 interface Props {
   studentName: string;
@@ -192,6 +192,18 @@ export const PrintView = ({
           </ul>
         </section>
       )}
+
+      <section className="mb-5">
+        <h2 className="mb-2 text-sm font-semibold">Degree rules</h2>
+        <ul className="flex flex-col gap-0.5 text-xs">
+          {computeDegreeRules(major, semesters, polytechnicApcUnits).map((rule) => (
+            <li key={rule.id}>
+              {rule.fulfilled ? '✓' : '○'} {rule.label}
+              {rule.detail && <span className="text-muted"> ({rule.detail})</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {doubleDegreeId && <DoubleDegreePanel id={doubleDegreeId} majorId={major.id} totalUnits={stats.totalMc} />}
       {declaredSecondaries.length > 0 && (

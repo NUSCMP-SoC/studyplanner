@@ -102,6 +102,9 @@
         [
           "CS4238",
           "IFS4103"
+        ],
+        [
+          "ETP3202P"
         ]
       ],
       "categoryId": "security-requirements"
@@ -222,7 +225,19 @@
       "CS2103T"
     ]
   ],
+  "dissertation": {
+    "code": "CP4101",
+    "minSemestersBefore": 5
+  },
+  "nocCredits": {
+    "ETP3206L": 12
+  },
   "moduleCatalog": {
+    "ETP3202P": {
+      "code": "ETP3202P",
+      "name": "Innovation & Enterprise Case Study & Analysis",
+      "mcs": 8
+    },
     "CS1010": {
       "code": "CS1010",
       "name": "Programming Methodology",
@@ -491,7 +506,7 @@
     "ETP3206L": {
       "code": "ETP3206L",
       "name": "Innovation & Enterprise Internship Programme",
-      "mcs": 12
+      "mcs": 16
     },
     "CP3200": {
       "code": "CP3200",

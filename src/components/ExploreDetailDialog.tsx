@@ -6,6 +6,7 @@ import type {
   StudentSemester,
   WaivedModule,
 } from '@shared/types';
+import { getTrack, type Track } from '@shared/track';
 import { useModalFocus } from '../hooks/useModalFocus';
 import {
   buildMajorRequirementGroups,
@@ -152,6 +153,7 @@ export const ExploreDetailDialog = ({
           {target.kind === 'pathway' && (
             <PathwayDetails
               id={target.id}
+              track={getTrack(majorId)}
               selected={specialProgrammes.includes(target.id)}
               specialProgrammes={specialProgrammes}
               nocPreviews={nocPreviews}
@@ -182,7 +184,7 @@ const MajorDetails = ({
         <span className="text-sm font-semibold text-ink">{major.totalMcTarget} MC</span>
       </div>
       <p className="text-sm leading-relaxed text-muted">
-        One of the five NUS College computing majors supported by this planner.
+        One of the five {getTrack(major.id) === 'nusc' ? 'NUS College computing' : 'School of Computing'} majors supported by this planner.
       </p>
 
       <section className="flex flex-col gap-2">
@@ -376,18 +378,20 @@ const CoverageRow = ({ row }: { row: ProgrammeCoverageRow }) => (
 
 const PathwayDetails = ({
   id,
+  track,
   selected,
   specialProgrammes,
   nocPreviews,
   onToggle,
 }: {
   id: SpecialProgramme;
+  track: Track;
   selected: boolean;
   specialProgrammes: SpecialProgramme[];
   nocPreviews: NocPreview[];
   onToggle: () => void;
 }) => {
-  const info = getPathwayInfo(id);
+  const info = getPathwayInfo(id, track);
   if (!info) return null;
   const preview = id.startsWith('noc-')
     ? nocPreviews.find((candidate) => candidate.duration === id.slice(4))

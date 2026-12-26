@@ -1,5 +1,5 @@
 import type { Major, PlacedModule, RequirementRule, SecondaryProgramme, SpecialProgramme, StudentSemester, WaivedModule } from '@shared/types';
-import { computeBreadthDepth, computeProgrammeElectives, computeRequirements, matchesAnyRequirement, matchesFulfiller, type RequirementStatus } from './studyPlan';
+import { creditSplit, computeBreadthDepth, computeProgrammeElectives, computeRequirements, matchesAnyRequirement, matchesFulfiller, type RequirementStatus } from './studyPlan';
 
 export const allocationKey = (source: Major | SecondaryProgramme): string =>
   `${'kind' in source ? source.kind : 'primary'}:${source.id}`;
@@ -118,7 +118,11 @@ export const allocateRequirements = (
       // A waived prerequisite can satisfy a named row but is not extra degree credit.
       for (const cat of primary.categories.filter(c => primaryCategory(c.id) && (c.mcTarget ?? 0) > 0)) {
         const credits = new Map<string, number>();
-        for (const m of semesters.flatMap(s => s.modules).filter(m => m.categoryId === cat.id)) credits.set(m.code, (credits.get(m.code) ?? 0) + m.mcs);
+        for (const m of semesters.flatMap(s => s.modules)) {
+          for (const part of creditSplit(primary, m)) {
+            if (part.categoryId === cat.id) credits.set(m.code, (credits.get(m.code) ?? 0) + part.mcs);
+          }
+        }
         rows.push({
           id: `category:${cat.id}`, name: `${cat.label} credits`, programme: 0,
           candidates: [...credits.keys()].sort(), categoryBased: true, unit: 'MC',
